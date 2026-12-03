@@ -1,0 +1,30 @@
+{
+  "last_run": "2026-12-02",
+  "build": {
+    "devices_live": ["alarm_clock", "music_box"],
+    "devices_defined": ["alarm_clock", "music_box", "pocket_radio"],
+    "items": ["alarm_clock/classic", "alarm_clock/ruby", "alarm_clock/nickel", "alarm_clock/walnut", "music_box/rosewood", "music_box/midnight"],
+    "files": {
+      "README.md": [10527, "2026-12-01 13:00"],
+      "content/alarm_clock/device.json": [12276, "2026-12-01 13:00"],
+      "content/music_box/device.json": [8118, "2026-12-01 13:00"],
+      "content/pocket_radio/device.json": [6971, "2026-12-01 13:00"],
+      "core/content.gd": [2203, "2026-12-01 13:00"],
+      "core/repair_state.gd": [10532, "2026-12-01 13:00"],
+      "core/upgrades.gd": [3279, "2026-12-01 13:00"],
+      "game/bench.gd": [37374, "2026-12-01 13:00"],
+      "game/shop_panel.gd": [6556, "2026-12-01 13:00"],
+      "game/part_view.gd": [10435, "2026-12-01 13:00"],
+      "project.godot": [795, "2026-12-03 02:19"]
+    }
+  },
+  "footage_used": [
+    {"post": "2026-12-03", "source": "screenshots", "what": "intro slideshow"},
+    {"post": "2026-12-08", "item": "alarm_clock/classic", "what": "cover screws"},
+    {"post": "2026-12-12", "item": "alarm_clock/classic", "what": "gear polish"},
+    {"post": "2026-12-15", "item": "alarm_clock/classic", "seed": 21, "what": "find the fault"},
+    {"post": "2026-12-17", "item": "alarm_clock/classic", "what": "order matters"},
+    {"post": "2026-12-22", "item": "alarm_clock/classic", "seed": 21, "what": "full repair"}
+  ],
+  "tiktok_pending": ["2026-12-15", "2026-12-17", "2026-12-22"]
+}

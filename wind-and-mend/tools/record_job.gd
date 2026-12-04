@@ -18,6 +18,8 @@ func _initialize() -> void:
 	bench = load("res://game/bench.tscn").instantiate()
 	bench.force_item = rec_item
 	bench.save_path = "user://rec_save.json"      # never the player's own save
+	bench.tips_on = false     # no how-to cards (build of 2026-12-03 added them)
+	bench.job = 100           # full-size job; the first jobs are now small learning jobs
 	DirAccess.remove_absolute(bench.save_path)
 	root.add_child(bench)
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_MOUSE_PASSTHROUGH, true)
@@ -38,7 +40,7 @@ func run() -> void:
 	var keys: Array = bench.state.faults.keys()
 	if keys.size() > 0:
 		await go_to(keys[0])
-		await pick_tool(4)
+		await pick_tool(4)   # Inspect (was Loupe)
 		var p := at(keys[0])
 		button(p, true)
 		for i in 40:

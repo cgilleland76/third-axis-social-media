@@ -197,10 +197,10 @@
   "2026-12-26"
  ],
  "needs_you": [
-  "Sign in to TikTok (@windandmend) in Chrome deviceId 2d437c45 - signed out Dec 6; Dec 15 TikTok must be scheduled by Dec 15",
-  "Sign in to Meta Business Suite in the same Chrome - signed out Dec 6; Dec 26 Instagram Reel pending"
+  "Meta Business Suite: Chad can't log in (Dec 6). Dec 26 Instagram Reel pending until he can.",
+  "TikTok: logged in again Dec 6, but the Dec 15 post was submitted twice and didn't show in the Posts list. Check for 0, 1 or 2 Dec 15 rows before the next run."
  ],
- "notes": "2026-12-03 run: record_job.gd now sets tips_on=false and job=100 (build added learning jobs + tip cards). New record_guided.gd records a first-time player's guided job. TikTok: wait for Content check lite to say No issues found before clicking Schedule; confirming Continue to post mid-check silently dropped the post twice. Chad, Dec 4: NO real-clock / real-world footage posts - he has nothing to film; never plan or ask for one. Device poll is done (Dec 31 slot, files 2026-12-31-device-poll.png/.mp4). Dec 19 desk clip not needed. | 2026-12-06 run: TikTok and Meta Business Suite were both signed out in Chrome (login pages); YouTube fine. Made Dec 26 build-news clip (new looks). Note Dec 19 post (YT+IG scheduled) also still needs TikTok. Note: these posts' footage predates the Dec 6 looks; fine.",
+ "notes": "2026-12-03 run: record_job.gd now sets tips_on=false and job=100 (build added learning jobs + tip cards). New record_guided.gd records a first-time player's guided job. TikTok: wait for Content check lite to say No issues found before clicking Schedule; confirming Continue to post mid-check silently dropped the post twice. Chad, Dec 4: NO real-clock / real-world footage posts - he has nothing to film; never plan or ask for one. Device poll is done (Dec 31 slot, files 2026-12-31-device-poll.png/.mp4). Dec 19 desk clip not needed. | 2026-12-06 run: TikTok and Meta Business Suite were both signed out in Chrome (login pages); YouTube fine. Made Dec 26 build-news clip (new looks). Note Dec 19 post (YT+IG scheduled) also still needs TikTok. Note: these posts' footage predates the Dec 6 looks; fine. | Dec 6 evening: Chad re-signed in to TikTok; Dec 15 TikTok submitted twice (content check passed), neither showed in tiktokstudio/content right after. Next run: check before re-uploading.",
  "instagram_pending": [
   "2026-12-26"
  ]

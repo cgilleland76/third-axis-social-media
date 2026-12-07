@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-03",
+ "last_run": "2026-12-06",
  "build": {
   "devices_live": [
    "alarm_clock",
@@ -15,29 +15,43 @@
    "alarm_clock/ruby",
    "alarm_clock/nickel",
    "alarm_clock/walnut",
+   "alarm_clock/carriage",
+   "alarm_clock/rainbow",
+   "alarm_clock/bedside",
+   "alarm_clock/cobalt",
+   "alarm_clock/sage",
+   "alarm_clock/blossom",
+   "alarm_clock/moonlight",
+   "alarm_clock/sailor",
+   "alarm_clock/gilded",
    "music_box/rosewood",
-   "music_box/midnight"
+   "music_box/midnight",
+   "music_box/cherry",
+   "music_box/burl",
+   "music_box/tin",
+   "music_box/cameo",
+   "music_box/gilded"
   ],
   "files": {
    "README.md": [
-    10575,
-    "2026-12-03 12:33"
+    14298,
+    "2026-12-06 22:45"
    ],
    "content/alarm_clock/device.json": [
-    12276,
-    "2026-12-01 13:00"
+    15710,
+    "2026-12-06 21:55"
    ],
    "content/music_box/device.json": [
-    8118,
-    "2026-12-01 13:00"
+    9408,
+    "2026-12-06 21:50"
    ],
    "content/pocket_radio/device.json": [
     6971,
     "2026-12-01 13:00"
    ],
    "core/content.gd": [
-    2493,
-    "2026-12-03 03:15"
+    4024,
+    "2026-12-06 21:51"
    ],
    "core/repair_state.gd": [
     10532,
@@ -60,8 +74,8 @@
     "2026-12-03 12:34"
    ],
    "game/bench.gd": [
-    43012,
-    "2026-12-04 02:36"
+    43289,
+    "2026-12-06 20:55"
    ],
    "game/shop_panel.gd": [
     6556,
@@ -76,8 +90,36 @@
     "2026-12-03 12:33"
    ],
    "project.godot": [
-    795,
-    "2026-12-03 02:19"
+    1030,
+    "2026-12-07 00:55"
+   ],
+   "ROADMAP.md": [
+    6906,
+    "2026-12-06 21:38"
+   ],
+   "core/device_def.gd": [
+    6165,
+    "2026-12-06 21:46"
+   ],
+   "game/sfx.gd": [
+    4716,
+    "2026-12-06 20:55"
+   ],
+   "tools/bake_parts.gd": [
+    51033,
+    "2026-12-06 21:55"
+   ],
+   "tools/face_pictures.gd": [
+    4903,
+    "2026-12-06 21:48"
+   ],
+   "tools/preview.gd": [
+    2662,
+    "2026-12-06 21:54"
+   ],
+   "audio/raw/SOURCES.md": [
+    1322,
+    "2026-12-06 20:55"
    ]
   },
   "godot": "4.7.2",
@@ -86,7 +128,12 @@
    "Hint button + next-step glow (auto on first 3 jobs)",
    "first jobs ramp from 1 grime fault",
    "Loupe renamed Inspect",
-   "app icon"
+   "app icon",
+   "Dec 6: 14 new looks (clock: carriage, rainbow, bedside, cobalt, sage, blossom, moonlight, sailor, gilded rare; music box: cherry, burl, tin, cameo, gilded rare)",
+   "new case shapes (square, wide, trio, flower, octagon) and face pictures (rainbow, moon, sailboat)",
+   "rare looks ~1 job in 50",
+   "recorded CC0 sound effects (audio/)",
+   "ROADMAP.md: no ads ever, $3.99 full game, packs"
   ]
  },
  "footage_used": [
@@ -134,17 +181,27 @@
    "item": "music_box/rosewood",
    "seed": 11,
    "what": "music box full repair (governor broken, carousel + cylinder grime)"
+  },
+  {
+   "post": "2026-12-26",
+   "item": "alarm_clock/sailor",
+   "seed": 21,
+   "what": "build news: 14 new looks slideshow (preview renders) + Sailor Clock repair"
   }
  ],
  "tiktok_pending": [
   "2026-12-15",
   "2026-12-17",
-  "2026-12-22"
+  "2026-12-19",
+  "2026-12-22",
+  "2026-12-26"
  ],
  "needs_you": [
-  "Real-clock video (opening a real mechanical alarm clock) - parked, slot given to build news",
-  "Device poll image (4 devices) - parked; poll also promised most-voted gets built next",
-  "Desk/setup clip for Dec 19 behind-the-bench post"
+  "Sign in to TikTok (@windandmend) in Chrome deviceId 2d437c45 - signed out Dec 6; Dec 15 TikTok must be scheduled by Dec 15",
+  "Sign in to Meta Business Suite in the same Chrome - signed out Dec 6; Dec 26 Instagram Reel pending"
  ],
- "notes": "2026-12-03 run: record_job.gd now sets tips_on=false and job=100 (build added learning jobs + tip cards). New record_guided.gd records a first-time player's guided job. TikTok: wait for Content check lite to say No issues found before clicking Schedule; confirming Continue to post mid-check silently dropped the post twice."
+ "notes": "2026-12-03 run: record_job.gd now sets tips_on=false and job=100 (build added learning jobs + tip cards). New record_guided.gd records a first-time player's guided job. TikTok: wait for Content check lite to say No issues found before clicking Schedule; confirming Continue to post mid-check silently dropped the post twice. Chad, Dec 4: NO real-clock / real-world footage posts - he has nothing to film; never plan or ask for one. Device poll is done (Dec 31 slot, files 2026-12-31-device-poll.png/.mp4). Dec 19 desk clip not needed. | 2026-12-06 run: TikTok and Meta Business Suite were both signed out in Chrome (login pages); YouTube fine. Made Dec 26 build-news clip (new looks). Note Dec 19 post (YT+IG scheduled) also still needs TikTok. Note: these posts' footage predates the Dec 6 looks; fine.",
+ "instagram_pending": [
+  "2026-12-26"
+ ]
 }

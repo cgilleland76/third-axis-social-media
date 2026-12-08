@@ -11,7 +11,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 | Game folder (owner's PC) | `C:\Users\chase\Documents\Wind and Mend\TinkerersBench` (device_bash: `$HOME/mnt/Wind and Mend/TinkerersBench`) |
 | Marketing folder | `C:\Users\chase\Documents\Wind and Mend\marketing` |
 | Media repo | `cgilleland76/third-axis-social-media`, folder `wind-and-mend/` (push to `main`) |
-| Tools | `wind-and-mend/tools/record_job.gd`, `wind-and-mend/tools/make_clip.py`, brand image `wind-and-mend/brand/profile.png` |
+| Tools | `wind-and-mend/tools/record_job.gd`, `wind-and-mend/tools/make_clip.py`, brand image `wind-and-mend/brand/profile.png` (gear + screwdriver icon, Dec 7, 2026), profile bios `wind-and-mend/brand/profile-text.md` |
 | Build snapshot + history | `wind-and-mend/state.json` |
 | Content calendar | artifact slug `f6043c8e-7ba4-4c95-baa8-20520a719d16`, collection `posts`, doc id `wm-YYYY-MM-DD`, `brand: "windandmend"` |
 | Chrome | **Browser 2** only, deviceId `2d437c45-754c-4527-9894-00f150d157c4`. Never Browser 1. |
@@ -68,7 +68,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 
 **YouTube Shorts** (any date)
 1. Open `https://studio.youtube.com/channel/UC4Adas1TJKbaZ719g9a81kw/videos/upload?d=ud&authuser=1`. If the URL or avatar shows Chad's channel, switch account to Wind & Mend first (youtube.com avatar menu → Switch account).
-2. `file_upload` to the dialog's hidden file-input. Title (≤ 100 chars, ends `#shorts`), description (caption + "Wind & Mend: Cozy Repairs, coming to iOS and Android in spring 2027." + 5 hashtags), "No, it's not made for kids".
+2. `file_upload` to the dialog's hidden file-input. Title (≤ 100 chars, ends `#shorts`), description (caption + "Wind & Mend: Cozy Repairs. Take apart broken old gadgets, find the fault, fix them and make them shine. Coming to iOS and Android in spring 2027." + 5 hashtags), "No, it's not made for kids".
 3. Next ×3 → expand **Schedule** → date picker → time listbox option (e.g. "6:30 PM"; timezone shows GMT-0600) → Schedule. Confirm the "Video scheduled" dialog.
 
 **TikTok** (only posts within 10 days; record others in `tiktok_pending`)

@@ -197,12 +197,11 @@
   "2026-12-26"
  ],
  "needs_you": [
-  "Instagram @windandmend suspended, appeal pending (Dec 7). Tell the autopilot when it's restored.",
-  "TikTok Dec 15: draft left open in Chrome waiting on content check; click Schedule when it says No issues found, then confirm a Dec 15 row in Posts."
+  "TikTok: logged in again Dec 6, but the Dec 15 post was submitted twice and didn't show in the Posts list. Check for 0, 1 or 2 Dec 15 rows before the next run."
  ],
  "notes": "2026-12-03 run: record_job.gd now sets tips_on=false and job=100 (build added learning jobs + tip cards). New record_guided.gd records a first-time player's guided job. TikTok: wait for Content check lite to say No issues found before clicking Schedule; confirming Continue to post mid-check silently dropped the post twice. Chad, Dec 4: NO real-clock / real-world footage posts - he has nothing to film; never plan or ask for one. Device poll is done (Dec 31 slot, files 2026-12-31-device-poll.png/.mp4). Dec 19 desk clip not needed. | 2026-12-06 run: TikTok and Meta Business Suite were both signed out in Chrome (login pages); YouTube fine. Made Dec 26 build-news clip (new looks). Note Dec 19 post (YT+IG scheduled) also still needs TikTok. Note: these posts' footage predates the Dec 6 looks; fine. | Dec 6 evening: Chad re-signed in to TikTok; Dec 15 TikTok submitted twice (content check passed), neither showed in tiktokstudio/content right after. Next run: check before re-uploading.",
  "instagram_pending": [
   "2026-12-26"
  ],
- "instagram_status": "SUSPENDED: Chad's screenshot Dec 6 evening: @windandmend profile not visible, appeal submitted Dec 7 (Meta review ~1 hour; if denied, permanently disabled). Scheduled Reels Dec 8-19 will not go out while suspended. Do not schedule Instagram until Chad confirms the account is back."
+ "instagram_status": "RESTORED: Chad said Dec 10 that @windandmend is back after the Dec 7 appeal. Meta gave no reason. Scheduled Reels from Dec 8-19 may not have survived the suspension: check Business Suite Content > Scheduled before re-scheduling anything."
 }

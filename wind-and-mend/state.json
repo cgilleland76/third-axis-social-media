@@ -312,5 +312,13 @@
   "2026-12-22": "7719270889396669709",
   "2026-12-23": "7719281154704117006",
   "2026-12-24": "7719271484732001549"
+ },
+ "tester_signup": {
+  "form_url": "https://windandmend-testers.netlify.app",
+  "netlify_site_id": "bb4ef519-c5e6-484f-aad7-2b38966185b4",
+  "form_id": "6b2132dc5c98c4b4e509114c",
+  "tester_list_artifact": "https://claude.ai/artifact/NC1LUaBTRJcR6HKU2Vhinf",
+  "source_files": "marketing/tester-site/ (deploy by dropping tester-site.zip on the Netlify Deploys page; the cloud container can't reach Netlify's upload API)",
+  "note": "Dec 15: Chad wants a form; January posts can end with a tester call to action (2/week). Link in bio is Chad's call."
  }
 }

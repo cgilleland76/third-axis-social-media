@@ -296,7 +296,7 @@
   ],
   "notes": "2026-12-03 run: record_job.gd now sets tips_on=false and job=100 (build added learning jobs + tip cards). New record_guided.gd records a first-time player's guided job. TikTok: wait for Content check lite to say No issues found before clicking Schedule; confirming Continue to post mid-check silently dropped the post twice. Chad, Dec 4: NO real-clock / real-world footage posts - he has nothing to film; never plan or ask for one. Device poll is done (Dec 31 slot, files 2026-12-31-device-poll.png/.mp4). Dec 19 desk clip not needed. | 2026-12-06 run: TikTok and Meta Business Suite were both signed out in Chrome (login pages); YouTube fine. Made Dec 26 build-news clip (new looks). Note Dec 19 post (YT+IG scheduled) also still needs TikTok. Note: these posts' footage predates the Dec 6 looks; fine. | Dec 6 evening: Chad re-signed in to TikTok; Dec 15 TikTok submitted twice (content check passed), neither showed in tiktokstudio/content right after. Next run: check before re-uploading. | 2026-12-13 run: build news = collection book (Dec 7). New recorder tests/record_book.gd (in marketing/_automation): full job then opens the book; pre-fills 6 looks in the scratch save. Dec 24 YouTube scheduled (https://youtube.com/shorts/HKSjAnev_Ss). TikTok Dec 15 re-submitted once; no more TikTok uploads until Chad confirms. IG blocked: Business Suite portfolio missing. | 2026-12-14 (Chad live): went daily. FINDING: scheduled TikToks DO show in TikTok Studio Posts with '(GMT-6) Chicago'; uploads of a file TikTok had already received (Dec 15/17 old clips) returned status_code 0 but were silently dropped. Always upload fresh files and confirm the row appears. If 'Continue to post?' appears, Cancel and wait. Grok brief applied. make_clip.py now supports per-segment 'crop' [x,y,w,h], 'endcard_seconds' and 'endtext' (wraps). New recorders: record_book.gd, record_lineup.gd (args: items). The Dec 15 6:45 PM check-in still has the old instructions (counting Dec 15 copies): only Dec 15/14 need to be live; Dec 22 is already scheduled - don't redo it.",
   "instagram_pending": [
-    "all Dec 14-27 posts; Business Suite shows only thirdaxiscustoms, Wind & Mend asset missing"
+    "Dec 14-27 Reels still unposted except the tester Reel (posted Dec 16 ~10 PM via instagram.com). Web can't schedule and Business Suite has no Wind & Mend asset: post from the IG app or live sessions."
   ],
   "instagram_status": "RESTORED: Chad said Dec 10 that @windandmend is back after the Dec 7 appeal. Meta gave no reason. Scheduled Reels from Dec 8-19 may not have survived the suspension: check Business Suite Content > Scheduled before re-scheduling anything.",
   "cadence": "DAILY since Dec 14 (Chad): new posts 7:30 PM CST every day, TikTok first, YouTube Shorts same time; Instagram when Business Suite access is back. Follow the Grok brief: 12-22 s ideal, zoomed 2 s hook with bold text, real game sounds, payoff held 1-2 s, end text 'Fixed.' / 'Ready again.' / 'What should I restore next?', short captions, rotate #restoration #oddlysatisfying #asmr #gadgetrepair #musicbox #beforeandafter #satisfying #fixit #windandmend. Captions say it's from the game (no implying real-world restoration).",
@@ -337,5 +337,14 @@
   "youtube_scheduled_testers": {
     "2026-12-17 12:30": "ccp3eunIXoM",
     "2026-12-19 12:30": "rF6UpVBNN7I"
+  },
+  "posted_extra": [
+    "2026-12-16 Instagram Reel: testers-wanted (web, posted now)",
+    "2026-12-16 Facebook personal profile (Chad Gilleland): tester call + testers-wanted video, approved by Chad"
+  ],
+  "bios": {
+    "tiktok": "Test it: windandmend-testers.netlify.app",
+    "instagram": "bio text ends with Test it early: windandmend-testers.netlify.app (clickable link needs IG app)",
+    "youtube": "channel link Test the game early -> windandmend-testers.netlify.app"
   }
 }

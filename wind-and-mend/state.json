@@ -329,10 +329,14 @@
       "app_id": "4974940735611892440",
       "package": "com.windandmend.game",
       "track": "internal testing, release 0.9.1",
-      "email_list": "Alpha tester"
+      "email_list": "Alpha tester",
+      "closed_track": "Public testers (tester build: alarm clock + music box, 6 looks, paywall after 5 jobs; in review Dec 17)",
+      "public_list": "Public testers"
     },
-    "auto_add_task": "trig_01JDwqXecwX3GCAyNGH7zhCw (every 2h 8AM-10PM CT)",
-    "youtube_descriptions": "sign-up line added to all scheduled Shorts Dec 17-27 (links not clickable until channel verification)"
+    "auto_add_task": "trig_01JDwqXecwX3GCAyNGH7zhCw (every 2h 8AM-10PM CT): form sign-ups -> Public testers (closed); personal -> Alpha tester (internal)",
+    "youtube_descriptions": "sign-up line added to all scheduled Shorts Dec 17-27 (links not clickable until channel verification)",
+    "join_link_public": "https://play.google.com/apps/testing/com.windandmend.game",
+    "store_link": "https://play.google.com/store/apps/details?id=com.windandmend.game"
   },
   "youtube_scheduled_testers": {
     "2026-12-17 12:30": "ccp3eunIXoM",

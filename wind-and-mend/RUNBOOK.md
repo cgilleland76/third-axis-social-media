@@ -80,7 +80,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 ### 6. Schedule (browser uploads only accept files staged under `/mnt/user-data/uploads`, ≤ 3.8 MB: stage the `-720.mp4` from the marketing folder first)
 
 **YouTube Shorts** (any date)
-1. Open `https://studio.youtube.com/channel/UC4Adas1TJKbaZ719g9a81kw/videos/upload?d=ud&authuser=1`. If the URL or avatar shows Chad's channel, switch account to Wind & Mend first (youtube.com avatar menu → Switch account).
+1. Open `https://studio.youtube.com/channel/UC4Adas1TJKbaZ719g9a81kw/videos/upload?d=ud` (no `authuser`: in the home Chrome `authuser=1` is another account, checked Dec 24, 2026). If it says "you don't have permission", add `&authuser=0`, then 2, then 3, and use the one that shows the Wind & Mend channel. If the URL or avatar shows Chad's channel, switch account to Wind & Mend first (youtube.com avatar menu → Switch account).
 2. `file_upload` to the dialog's hidden file-input. Title (≤ 100 chars, ends `#shorts`), description (caption + "Wind & Mend: Cozy Repairs. Take apart broken old gadgets, find the fault, fix them and make them shine. Coming to iOS and Android in spring 2027." + 5 hashtags), "No, it's not made for kids".
 3. Next ×3 → expand **Schedule** → date picker → time listbox option (e.g. "6:30 PM"; timezone shows GMT-0600) → Schedule. Confirm the "Video scheduled" dialog.
 

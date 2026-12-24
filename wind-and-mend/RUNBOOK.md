@@ -14,7 +14,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 | Tools | `wind-and-mend/tools/record_job.gd`, `wind-and-mend/tools/make_clip.py`, brand image `wind-and-mend/brand/profile.png` (gear + screwdriver icon, Dec 7, 2026), profile bios `wind-and-mend/brand/profile-text.md` |
 | Build snapshot + history | `wind-and-mend/state.json` |
 | Content calendar | Third Axis marketing hub (since Dec 19, 2026): artifact slug `79803492-5d41-45ac-8ba6-fac959acb9c3`, https://claude.ai/artifact/G1CZcEqMqLZ4WHNtAT3Er6. `moments/wm-YYYY-MM-DD` (brand `windandmend`) + `posts/wm-YYYY-MM-DD-tiktok|-youtube|-instagram` (format in the scheduled task prompt). Never read or write the old calendar `f6043c8e-...`. Never write `approvals` or other brands. |
-| Chrome | Only the browser with deviceId `2d437c45-754c-4527-9894-00f150d157c4`, whatever its display name (names swapped on Dec 5, 2026; Chad confirmed the deviceId decides). Never any other browser. |
+| Chrome | Only the browser with deviceId `8c708d7d-53fa-4c3c-88ce-e406f724984d`, whatever its display name (Chad confirmed on Dec 24, 2026 that this is his home Chrome; it replaces the old ID 2d43...57c4. The deviceId decides, names can swap). Never any other browser. |
 | YouTube channel | Wind & Mend, id `UC4Adas1TJKbaZ719g9a81kw` (Google account windandmend@gmail.com). Never upload to `UCGU7jbscTJ1ynO4_YG1o66Q` (Chad's personal channel). |
 | Instagram + Facebook | @windandmend and the Wind & Mend Facebook Page (page id `1416433548231321`, created Dec 19 2026), both owned by the Wind & Mend portfolio `business_id=1590833529737887` in Meta Business Suite. Ignore the empty 'Wind and Mend' portfolio (spelled out). |
 | TikTok | @windandmend via TikTok Studio |
@@ -35,7 +35,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 ### 1. Pre-flight
 1. Read `RUNBOOK.md` and `tools/make_clip.py` from GitHub `main` (they win over the PC copies since Dec 24, 2026; get them with the github connector, do NOT git clone). Stage `state.json` and the recorders from `marketing\_automation` with device_stage_files. If the PC `state.json` has no `retention`, copy that key from the GitHub `state.json`; the PC copy wins for everything else. Save the GitHub `RUNBOOK.md` and `make_clip.py` over the PC copies so they match.
 2. `device_list_dir` the game folder. If unreachable, tell Chad the PC/desktop app is off and stop.
-3. Chrome: `tabs_context_mcp`; if asked to pick a browser, pick deviceId 2d437c45-754c-4527-9894-00f150d157c4 (ignore the display name). If the extension is not connected, still do steps 2–4 and 7, then report.
+3. Chrome: `tabs_context_mcp`; if asked to pick a browser, pick deviceId 8c708d7d-53fa-4c3c-88ce-e406f724984d (ignore the display name). If the extension is not connected, still do steps 2–4 and 7, then report.
 
 ### 2. Did the build change?
 1. In device_bash, list `.gd .json .tscn .md .gdshader project.godot` files (skip `.godot/`) with size + mtime; read `const DEVICES` in `core/content.gd` and the README's Godot version.

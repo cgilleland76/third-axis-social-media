@@ -33,7 +33,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 ## Steps
 
 ### 1. Pre-flight
-1. Stage this file, `state.json` and the recorders from `marketing\_automation` with device_stage_files (do NOT git clone; the repo is an optional mirror).
+1. Read `RUNBOOK.md` and `tools/make_clip.py` from GitHub `main` (they win over the PC copies since Dec 24, 2026; get them with the github connector, do NOT git clone). Stage `state.json` and the recorders from `marketing\_automation` with device_stage_files. If the PC `state.json` has no `retention`, copy that key from the GitHub `state.json`; the PC copy wins for everything else. Save the GitHub `RUNBOOK.md` and `make_clip.py` over the PC copies so they match.
 2. `device_list_dir` the game folder. If unreachable, tell Chad the PC/desktop app is off and stop.
 3. Chrome: `tabs_context_mcp`; if asked to pick a browser, pick deviceId 2d437c45-754c-4527-9894-00f150d157c4 (ignore the display name). If the extension is not connected, still do steps 2–4 and 7, then report.
 
@@ -59,9 +59,21 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 7. Convert: `ffmpeg -i job.avi -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac job.mp4`. Build contact sheets (1 frame / 3 s, then 1 / s around chosen moments) and **look at them** before choosing segments and writing captions.
 8. If recording fails, cut from earlier recordings or the screenshots in the Wind and Mend folder; never post a broken clip.
 
-### 5. Cut clips (Grok brief, Dec 14: 12-22 s ideal; 0-2 s hook zoomed on the worst damage with bold text via segment `crop`; real game sounds; payoff held 1-2 s; `endtext` 'Fixed.' / 'Ready again.' / 'What should I restore next?'; short captions; say it's from the game; rotate #restoration #oddlysatisfying #asmr #gadgetrepair #musicbox #beforeandafter #satisfying #fixit #windandmend)
+### 5. Cut clips (Grok brief, Dec 14: 0-2 s hook zoomed on the worst damage with bold text via segment `crop`; real game sounds; payoff held 1-2 s; `endtext` 'Fixed.' / 'Ready again.' / 'What should I restore next?'; short captions; say it's from the game; rotate #restoration #oddlysatisfying #asmr #gadgetrepair #musicbox #beforeandafter #satisfying #fixit #windandmend)
+**Opening rules (Dec 24, 2026; these win over the brief above).** Every post checked lost most viewers by 0:02-0:03, and 12 of 13 December clips were a nearly still picture for those 2 s. Still watching at 0:02 (small samples, 72-201 views each): Dec 12 43%, Dec 17 41%, Dec 20 52%, all still openings; Dec 23 61%, the only one that opened on movement.
+- **0-2 s: something big moves in the middle of the screen, starting within 0.5 s.** A part lifting off, a screwdriver turning, grime coming off, hands spinning. Never open on the job just sitting on the bench, the ticket, or taps in the parts tray.
+- Find the moment with `python3 tools/make_clip.py --find-hooks job.mp4`, then look at the frames. The best moment can come from the middle or end of the job; show it first, then tell the story.
+- Use `crop` on the hook so the object fills the frame and the ticket, price, Shop button and tool bar are out of shot.
+- Hook text: one line, 6 words or fewer, a question or a tension that the clip answers. It must be true of the clip.
+- After the hook, change the picture at least every 1.5 s. Speed up or cut anything slower. Use `"text": ""` where no caption is needed.
+- Length 10-16 s. End card 1.5 s at most.
+- Do not add a zoom or shake just to pass the check.
+- `make_clip.py` rejects a clip with a still opening (exit 2, no `-720.mp4`). Recut it with another window. If 3 recuts fail, record another job. Only for a post that must be a still image (a poll), set `"force_opening": "<reason>"` and name it in the summary to Chad.
+- Clips made before Dec 24 that are not uploaded yet (`tiktok_pending`) must pass `--check` too; recut the ones that fail before uploading. Never edit or delete posts already scheduled.
+- Every run, in the summary to Chad: % still watching at 0:02 for each TikTok since the last run (TikTok Studio > Analytics > the post > Retention rate), next to the Dec 12-20 still openings (41-52%). Record it in `state.json` `retention` {date: {views, pct_2s, pct_3s, hook}}. Repeat the kinds of hook that hold best.
+
 1. Write a spec per post and run `python3 tools/make_clip.py spec.json` (needs ffmpeg + Pillow; makes `<out>.mp4` at 1080×1920 and `<out>-720.mp4` under 3.8 MB).
-2. Captions: top banner, 1–2 short lines, plain ASCII. 12–40 s per clip. Keep game audio at real speed; sped-up parts are silent (add platform music).
+2. Captions: top banner, 1–2 short lines, plain ASCII. 10–16 s per clip. Keep game audio at real speed; sped-up parts are silent (add platform music).
 3. Look at a frame from each clip before posting.
 4. Save both files to the marketing folder (`device_commit_files`) and to the repo under `wind-and-mend/<week-start YYYY-MM-DD>/`.
 

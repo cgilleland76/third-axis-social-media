@@ -494,5 +494,31 @@
     "2027-01-03",
     "2026-12-22 (Instagram only, 18:30, found already scheduled)"
   ],
-  "calendar": "Third Axis marketing hub, artifact 79803492-5d41-45ac-8ba6-fac959acb9c3 (https://claude.ai/artifact/G1CZcEqMqLZ4WHNtAT3Er6). Old calendar f6043c8e... retired Dec 19 - never read or write it."
+  "calendar": "Third Axis marketing hub, artifact 79803492-5d41-45ac-8ba6-fac959acb9c3 (https://claude.ai/artifact/G1CZcEqMqLZ4WHNtAT3Er6). Old calendar f6043c8e... retired Dec 19 - never read or write it.",
+  "retention": {
+    "2026-12-12": {
+      "views": 201,
+      "pct_2s": 43,
+      "pct_3s": 33,
+      "hook": "still: polish in parts tray"
+    },
+    "2026-12-17": {
+      "views": 85,
+      "pct_2s": 41,
+      "pct_3s": 28,
+      "hook": "still: stuck screw"
+    },
+    "2026-12-20": {
+      "views": 76,
+      "pct_2s": 52,
+      "pct_3s": 33,
+      "hook": "still: rainbow clock"
+    },
+    "2026-12-23": {
+      "views": 72,
+      "pct_2s": 61,
+      "pct_3s": 41,
+      "hook": "moving: screwdriver on gears"
+    }
+  }
 }

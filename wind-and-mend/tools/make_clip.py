@@ -9,11 +9,20 @@ spec = {
   "segments": [ {"start": 0, "end": 10.5, "speed": 1.25, "text": "Line one\\nLine two", "audio": true}, ... ],
   "endcard": true
 }
+"text": "" gives a segment with no banner.
+
+OPENING CHECK (Dec 24, 2026): most viewers left in the first 2 s, and most clips were a still picture
+for those 2 s. So a clip must show real movement in the middle of the screen in its first 2 s. If it
+does not, this script stops with exit code 2 and does NOT write the -720 upload file.
+  python3 make_clip.py --find-hooks job.mp4     lists the busiest 2 s windows to open on
+  python3 make_clip.py --check clip.mp4         checks a finished clip
+  "force_opening": "<reason>" in the spec       writes the upload file anyway and prints the reason
+
 Also writes <out>-720.mp4 (720x1280, < 3.8 MB) for browser uploads.
 Needs ffmpeg and Pillow. Captions: plain ASCII words (Poppins has no arrows).
 """
 import json, os, subprocess, sys, glob
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1080, 1920
 
@@ -28,9 +37,49 @@ def font_path():
 
 FP = font_path()
 
+# Opening check. Compared on small grey frames, 4 per second, middle of the screen only (below the
+# banner and ticket, above the tools), so taps in the parts tray at the bottom do not count for much.
+FPS, SW, SH, TOP, BOTTOM = 4, 270, 480, 86, 384
+ACTIVE_PCT = 1.5      # a step counts as movement when this % of the area changed
+OPEN_STEPS = 8        # 8 steps of 0.25 s = the first 2 s
+NEED = 5              # Dec 23 clip (61% still watching at 0:02) had 6; the 12 others 0-2
+
+
+def motion(path, seconds=None):
+    """% of the middle area that changed in each 0.25 s step."""
+    cmd = ["ffmpeg", "-v", "error", "-i", path] + (["-t", str(seconds)] if seconds else [])
+    raw = subprocess.run(cmd + ["-an", "-vf", f"fps={FPS}:round=down,scale={SW}:{SH}:flags=area,format=gray",
+                                "-f", "rawvideo", "-"], check=True, stdout=subprocess.PIPE).stdout
+    n = SW * SH
+    fr = [Image.frombytes("L", (SW, SH), raw[k:k + n]).crop((0, TOP, SW, BOTTOM)) for k in range(0, len(raw) - n + 1, n)]
+    area = SW * (BOTTOM - TOP)
+    return [100.0 * sum(ImageChops.difference(a, b).histogram()[19:]) / area for a, b in zip(fr, fr[1:])]
+
+
+def check_opening(path):
+    m = motion(path, 2.5)[:OPEN_STEPS]
+    active = sum(x >= ACTIVE_PCT for x in m)
+    return {"opening_ok": active >= NEED, "moving_steps": f"{active}/{OPEN_STEPS}", "needed": NEED,
+            "change_pct": [round(x, 1) for x in m]}
+
+
+def find_hooks(path, top=8):
+    m = motion(path)
+    cand = sorted(((sum(x >= ACTIVE_PCT for x in m[i:i + OPEN_STEPS]), sum(min(x, 20) for x in m[i:i + OPEN_STEPS]), i)
+                   for i in range(max(0, len(m) - OPEN_STEPS + 1))), reverse=True)
+    out = []
+    for active, _, i in cand:
+        if all(abs(i - j) >= OPEN_STEPS for _, j in out):
+            out.append((active, i))
+        if len(out) == top:
+            break
+    return [{"start": i / FPS, "end": (i + OPEN_STEPS) / FPS, "moving_steps": f"{a}/{OPEN_STEPS}"} for a, i in out]
+
 
 def banner(txt, out):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if not txt.strip():
+        im.save(out); return
     lines = txt.split("\n"); size = 70
     while max(d.textlength(l, font=ImageFont.truetype(FP, size)) for l in lines) > 900:
         size -= 2
@@ -46,7 +95,7 @@ def run(cmd):
 
 
 def seg(src, i, s, tmp):
-    b = f"{tmp}/b{i}.png"; banner(s["text"], b); out = f"{tmp}/s{i}.mp4"
+    b = f"{tmp}/b{i}.png"; banner(s.get("text", ""), b); out = f"{tmp}/s{i}.mp4"
     st, en, sp = s["start"], s["end"], s.get("speed", 1.0)
     a = (f"[0:a]atrim={st}:{en},asetpts=PTS-STARTPTS,atempo={sp},volume=1.6[a]" if s.get("audio", True) and sp <= 2.0
          else f"anullsrc=r=48000:cl=stereo,atrim=0:{(en - st) / sp}[a]")
@@ -104,13 +153,26 @@ def main(spec_path):
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])
     small = os.path.splitext(out)[0] + "-720.mp4"
+    opening = check_opening(out); forced = spec.get("force_opening")
+    if not opening["opening_ok"] and not forced:
+        if os.path.exists(small):
+            os.remove(small)     # never leave an older upload file that looks approved
+        print(json.dumps({"out": out, "REJECTED": "first 2 s are too still, no upload file written", **opening}))
+        print("Open on a moving close-up. Try: make_clip.py --find-hooks " + spec["source"], file=sys.stderr)
+        raise SystemExit(2)
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]))
     vb = max(300, min(900, int(3.3e6 * 8 / dur / 1000) - 96))
     run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow",
          "-b:v", f"{vb}k", "-maxrate", f"{int(vb*1.4)}k", "-bufsize", f"{vb*3}k", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", small])
     print(json.dumps({"out": out, "small": small, "seconds": round(dur, 1),
-                      "small_bytes": os.path.getsize(small)}))
+                      "small_bytes": os.path.getsize(small), **opening,
+                      **({"forced": forced} if forced else {})}))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--find-hooks":
+        print(json.dumps(find_hooks(sys.argv[2]), indent=1))
+    elif sys.argv[1] == "--check":
+        res = check_opening(sys.argv[2]); print(json.dumps(res)); sys.exit(0 if res["opening_ok"] else 2)
+    else:
+        main(sys.argv[1])

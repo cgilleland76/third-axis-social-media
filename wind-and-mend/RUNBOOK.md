@@ -2,7 +2,7 @@
 
 Every Sunday evening a scheduled task follows this runbook. Goal: keep @windandmend posting EVERY DAY (Chad, Dec 14: TikTok gets the most views, push more content) on TikTok, YouTube Shorts, Instagram Reels and Facebook Reels, using real gameplay from the **current** build, so the feed follows the game as it is built.
 
-Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs*, Godot, iOS + Android, launch spring 2027.
+Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs*, Godot, iOS + Android, launch January 26, 2027 (confirmed by Chad Dec 27, 2026).
 
 ## Fixed facts
 
@@ -24,7 +24,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 
 - No purchases, paid boosts, promotions or ads. No changes to account, security, profile or privacy settings.
 - Never edit or delete anything already published. Never reply to comments or DMs.
-- Post only footage and art from the game build, captioned honestly (describe only what the clip shows; the only date claim is "coming spring 2027"). No fake reviews, giveaways or engagement bait that promises something.
+- Post only footage and art from the game build, captioned honestly (describe only what the clip shows; the only date claim is "out January 26, 2027" (never "spring 2027")). No fake reviews, giveaways or engagement bait that promises something.
 - Never mention Pink Lily. Never touch Third Axis posts in the calendar (`brand` missing or `thirdaxis`).
 - Never modify the game project files. Work on a scratch copy in the cloud container only.
 - If any step hits a sign-in, password, 2-step code, CAPTCHA or a site permission prompt: stop that platform, finish the others, and tell Chad exactly what is needed.
@@ -81,7 +81,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 
 **YouTube Shorts** (any date)
 1. Open `https://studio.youtube.com/channel/UC4Adas1TJKbaZ719g9a81kw/videos/upload?d=ud` (no `authuser`: in the home Chrome `authuser=1` is another account, checked Dec 24, 2026). If it says "you don't have permission", add `&authuser=0`, then 2, then 3, and use the one that shows the Wind & Mend channel. If the URL or avatar shows Chad's channel, switch account to Wind & Mend first (youtube.com avatar menu → Switch account).
-2. `file_upload` to the dialog's hidden file-input. Title (≤ 100 chars, ends `#shorts`), description (caption + "Wind & Mend: Cozy Repairs. Take apart broken old gadgets, find the fault, fix them and make them shine. Coming to iOS and Android in spring 2027." + 5 hashtags), "No, it's not made for kids".
+2. `file_upload` to the dialog's hidden file-input. Title (≤ 100 chars, ends `#shorts`), description (caption + "Wind & Mend: Cozy Repairs. Take apart broken old gadgets, find the fault, fix them and make them shine. Out on iOS and Android January 26, 2027." + 5 hashtags), "No, it's not made for kids".
 3. Next ×3 → expand **Schedule** → date picker → time listbox option (e.g. "6:30 PM"; timezone shows GMT-0600) → Schedule. Confirm the "Video scheduled" dialog.
 
 **TikTok** (only posts within 10 days; record others in `tiktok_pending`)

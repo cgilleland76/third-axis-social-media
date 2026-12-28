@@ -44,7 +44,7 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 
 ### 3. Plan
 1. Horizon: every Wind & Mend slot from tomorrow through **today + 14 days**.
-2. For each slot, read the hub (`moments` with brand `windandmend`, then `posts` by moment + `when` date + key). Posted if postedAt set; scheduled if sched set; else draft. Keep posts already scheduled on all networks. Fill or replace drafts or missing ones.
+2. For each slot, read the hub (`moments` with brand `windandmend`, then `posts` by moment + `when` date + key). Posted if postedAt set; scheduled if sched set; else draft. Keep posts already scheduled on all networks. Fill or replace drafts or missing ones. Read **every** Wind & Mend moment, not only `wm-` ones (Chad's own moments, like the tester call, use other ids). Never put two Wind & Mend posts on the same network at the same date and time, and never add a second post with the same video. If another moment already has a post on that network that day, leave that network out for the day. Never move, edit or delete posts from other moments.
 3. Weekly mix (7 posts): 1 build news / dev log when there is news, 3 satisfying (screws, grime, polish, gears, it plays), 2 stories (find the fault, before/after, customer wish: like new / keep it old / outside only), 1 other (rare gilded look, collection book, question to viewers). One recording can feed 2 clips. Rotate devices and variants; avoid reusing a segment listed in `state.json.footage_used` from the last 6 weeks.
 
 ### 4. Record real gameplay
@@ -105,5 +105,6 @@ Owner: Chad Gilleland (Third Axis Customs LLC). Game: *Wind & Mend: Cozy Repairs
 
 ### 7. Record keeping
 1. Hub: one `moments/wm-YYYY-MM-DD` per topic and one `posts/wm-YYYY-MM-DD-<network>` per network (sched "the network" once scheduled, info = links/item ids/files/pending). Read a doc's version first and pass if_version when it exists.
+   - **Attach the video to every post you create (added Dec 27, 2026: 21 posts went up without one).** Upload the full-size `.mp4` from `/mnt/user-data/uploads` with the artifact `upload_asset` tool, write `assets/wm-YYYY-MM-DD` = {at, blob: <opaque_id>, moment, name, type: "video/mp4"}, and set `asset: "wm-YYYY-MM-DD"` on each post of that moment. A post without an asset shows as missing in the hub and can't be approved. Check every post you wrote has an asset before you finish.
 2. Update `state.json`: `last_run`, `build`, append to `footage_used`, update `tiktok_pending`. Commit and push to `main` with a clear message.
 3. Send Chad one short summary (push notification): posts scheduled this run (date · topic · networks), build changes noticed and how they were featured, anything that needs him.

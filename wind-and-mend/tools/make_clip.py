@@ -117,7 +117,7 @@ def endcard(profile, tmp, secs=2, top=None):
     d.rounded_rectangle((60, 1230, W - 60, 1460), 28, fill=(22, 16, 10, 215))
     for j, l in enumerate(["Wind & Mend", "Cozy Repairs"]):
         w = d.textlength(l, font=F); d.text(((W - w) / 2, 1250 + j * 98), l, font=F, fill=(255, 236, 200))
-    s = "Solo dev. Coming spring 2027."; size = 52
+    s = "Solo dev. Out January 26, 2027."; size = 52
     while d.textlength(s, font=ImageFont.truetype(FP, size)) > 900:
         size -= 2
     F2 = ImageFont.truetype(FP, size); w = d.textlength(s, font=F2)
